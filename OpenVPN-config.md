@@ -30,10 +30,11 @@ add local-address=10.<b>.<c>.1 name=profile-ovpn rate-limit=5M/5M remote-address
 ```
 6. Настройка радиус-авторизации пользователей
 ```
-/ppp aaa
-set use-radius=yes
 /radius
 add address=<radius-ip> secret="<radius-key>" service=ppp src-address=<mgmt_ip>
+
+/ppp aaa
+set use-radius=yes
 ```
 7. Создание самого сервера
 ```
