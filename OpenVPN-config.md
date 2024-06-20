@@ -46,3 +46,53 @@ set auth=sha1 certificate=ovpn_srv cipher=aes128 default-profile=profile-ovpn en
 /ip firewall filter
 add action=accept chain=input comment="accept openvpn" dst-port=1194 protocol=tcp
 ```
+9. Создается файл конфигурации для OpenVPN-клиентов с примерно таким содержимым:
+```
+client
+dev tun
+windows-driver wintun
+proto tcp-client
+remote <mikrotik_ext_ip>
+port 1194
+nobind
+persist-key
+persist-tun
+tls-client
+<ca>
+-----BEGIN CERTIFICATE-----
+MIIDSTCCAjGgAwIBAgIIXL5FuAkObv8wDQYJKoZIhvcNAQELBQAwKzELMAkGA1UE
+BhMCUlUxDzANBgNVBAoMBlNhcmRpczELMAkGA1UEAwwCY2EwHhcNMjQwMzExMDIz
+MTAyWhcNMzQwMzA5MDIzMTAyWjArMQswCQYDVQQGEwJSVTEPMA0GA1UECgwGU2Fy
+ZGlzMQswCQYDVQQDDAJjYTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB
+AKmd+RzMb6sZM76y5kAkQbUHwEpQTVniDb/rbMpirXIMOKOupxk6WNpaF1Vrbpyx
+9mbhILD5rZFse+FcgdA1Ctl75F6ex/1i7D6gfBed13g4z0WBU+XNxSnUzOVaHWLj
+45Ey/5JnuZO1+ry+zFEWHX5j4A7fHUotASPa9XCu45D1MB7Wwv8vO98VRyad+qme
+hZW5v+duxLTAi+8E4A/mc4en0tYgehZNyu/tfKzp81Sorkt3DWpQKbX2uGfgbfB2
+kquDTy+ClLezalzrDifHGE0CAwEAAaNxMG8wDwYDVR0TAQH/BAUwAwEB/zAOBgNV
+HQ8BAf8EBAMCAQYwHQYDVR0OBBYEFOInTypMO0S2Zzj3dzh7CU2X0fLxMC0GA1Ud
+HwQmMCQwIqAgoB6GHGh0dHA6Ly8xMC45Ljk5LjI1NC9jcmwvMS5jcmwwDQYJKoZI
+hvcNAQELBQADggEBAB5TCax+L+YFCAjg0OBkPbGYo6gmT1gJhJYNpySaUs0hxEE4
+ilhTapDxl3o2NFhsjyGGkQEapp8oQxFnRptChKHBxCSN+nZxIMBAUiyviHx9GVnu
+3B/i895Yk0lMkkN7WXdvzM8IbNvHtMc81vABzRXrzm2ywMB8gCmjQgOY5LKeQ7At
+L3sU6R0ST92ugvxtCNnEbdg/5ayGkOx2mNWvciBwf0yTXzsEOY8q4D6XUfIVXrTa
+8YWouWaBOgqHeR5wA///7Tmx1o6Sjo4Du1TVEFhivbMefgxrmpKg+xnykYuVMMVk
+Km1YP8isSxbcWOXYrUO5YtedDW5pGdcNu1b7zao=
+-----END CERTIFICATE-----
+</ca>
+verb 4
+mute 10
+cipher AES-128-CBC
+auth SHA1
+auth-user-pass
+auth-nocache
+route 192.168.3.0 255.255.255.0 vpn_gateway
+route 192.168.22.0 255.255.255.0 vpn_gateway
+route 192.168.33.0 255.255.255.0 vpn_gateway
+route 192.168.45.0 255.255.255.0 vpn_gateway
+route 192.168.76.0 255.255.255.0 vpn_gateway
+dhcp-option DNS 10.0.0.254
+dhcp-option DOMAIN-SEARCH meget.net
+```
+В разделе `<ca></ca>` - записывается содержимое ca-сертификата сгенерированного на роутере
+
+Если требуется направлять весь трафик клиента в туннель, а не только в сторону конкретных маршрутов, необходимо вместо дериктив `route <ip> <mask> vpn_gateway` использовать параметр `redirect-gateway`
