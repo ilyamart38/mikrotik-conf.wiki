@@ -1,13 +1,13 @@
 1. Создание корневого сертификата
 ```
 /certificate
-add name=ca country="RU" organization="1cbit" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=crl-sign,key-cert-sign
+add name=ca country="RU" organization="Company-name" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=crl-sign,key-cert-sign
 sign ca ca-crl-host=<ext_ip>
 ```
 2. Создание сертификата сервера
 ```
 /certificate
-add name=ovpn_srv country="RU" organization="1cbit" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=digital-signature,key-encipherment,tls-server
+add name=ovpn_srv country="RU" organization="Company-name" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=digital-signature,key-encipherment,tls-server
 sign ovpn-server ca="ca"
 ```
 3. создание лупбэка с внутренним ip сервера
