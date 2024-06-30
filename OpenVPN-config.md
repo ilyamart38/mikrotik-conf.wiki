@@ -8,7 +8,7 @@ sign ca ca-crl-host=<ext_ip>
 ```
 /certificate
 add name=ovpn_srv country="RU" organization="Company-name" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=digital-signature,key-encipherment,tls-server
-sign ovpn-server ca="ca"
+sign ovpn_srv ca="ca"
 ```
 3. создание лупбэка с внутренним ip сервера
 ```
