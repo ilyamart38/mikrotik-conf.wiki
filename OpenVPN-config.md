@@ -41,6 +41,13 @@ set use-radius=yes
 /interface ovpn-server server
 set auth=sha1 certificate=ovpn_srv cipher=aes128 default-profile=profile-ovpn enabled=yes
 ```
+Для RouterOS v7 синтаксис настройки ovpn-сервера другой!!!
+Стоит заметить что в RouterOS v7 появилась возможность пушить необходимые маршруты с сервера.
+```
+/interface ovpn-server server
+add auth=sha1 certificate=ovpn_srv cipher=aes128-cbc default-profile=profile-ovpn disabled=no name=ovpn-server \
+    push-routes=192.168.0.0/16,10.0.0.0/8
+```
 8. Настройка файрвола
 ```
 /ip firewall filter
