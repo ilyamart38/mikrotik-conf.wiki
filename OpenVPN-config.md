@@ -10,7 +10,7 @@ sign ca ca-crl-host=<ext_ip>
 add name=ovpn_srv country="RU" organization="Company-name" common-name="<ext_ip>" key-size=2048 days-valid=3650 key-usage=digital-signature,key-encipherment,tls-server
 sign ovpn_srv ca="ca"
 ```
-3. создание лупбэка с внутренним ip сервера
+3. создание лупбэка с внутренним ip сервера (Опционально)
 ```
 /interface bridge
 add comment=VPN name=loopback_vpn protocol-mode=none
@@ -28,7 +28,17 @@ add name=vpn-pool ranges=10.<b>.<c>.100-10.<b>.<c>.254
 /ppp profile
 add local-address=10.<b>.<c>.1 name=profile-ovpn rate-limit=5M/5M remote-address=vpn-pool
 ```
-6. Настройка радиус-авторизации пользователей
+6. Настройка авторизации пользователей
+   6.1 Локальная авторизации пользователей
+
+```
+/ppp secret
+add name=<username> password=<password> profile=profile-ovpn service=ovpn
+
+```
+
+   6.1 Радиус-авторизации пользователей
+
 ```
 /radius
 add address=<radius-ip> secret="<radius-key>" service=ppp src-address=<mgmt_ip>
@@ -36,6 +46,7 @@ add address=<radius-ip> secret="<radius-key>" service=ppp src-address=<mgmt_ip>
 /ppp aaa
 set use-radius=yes
 ```
+
 7. Создание самого сервера
 ```
 /interface ovpn-server server
