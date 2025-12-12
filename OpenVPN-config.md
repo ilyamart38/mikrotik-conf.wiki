@@ -28,24 +28,22 @@ add name=vpn-pool ranges=10.<b>.<c>.100-10.<b>.<c>.254
 /ppp profile
 add local-address=10.<b>.<c>.1 name=profile-ovpn rate-limit=5M/5M remote-address=vpn-pool
 ```
+
 6. Настройка авторизации пользователей
+
    6.1 Локальная авторизации пользователей
-
-```
-/ppp secret
-add name=<username> password=<password> profile=profile-ovpn service=ovpn
-
-```
-
-   6.1 Радиус-авторизации пользователей
-
-```
-/radius
-add address=<radius-ip> secret="<radius-key>" service=ppp src-address=<mgmt_ip>
-
-/ppp aaa
-set use-radius=yes
-```
+   ```
+   /ppp secret
+   add name=<username> password=<password> profile=profile-ovpn service=ovpn
+   ```
+   6.2 Радиус-авторизации пользователей
+   ```
+   /radius
+   add address=<radius-ip> secret="<radius-key>" service=ppp src-address=<mgmt_ip>
+   
+   /ppp aaa
+   set use-radius=yes
+   ```
 
 7. Создание самого сервера
 ```
@@ -53,6 +51,7 @@ set use-radius=yes
 set auth=sha1 certificate=ovpn_srv cipher=aes128 default-profile=profile-ovpn enabled=yes
 ```
 Для RouterOS v7 синтаксис настройки ovpn-сервера другой!!!
+
 Стоит заметить что в RouterOS v7 появилась возможность пушить необходимые маршруты с сервера.
 ```
 /interface ovpn-server server
