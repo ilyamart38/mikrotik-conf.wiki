@@ -282,13 +282,6 @@ fi
 
 </details>
 
-Добавляем запуск скрипта в cron `sudo crontab -e`,
-
-```
-# Проверка IPsec туннеля каждую минуту
-*    * * * * /var/scripts/check-ipsec/check-ipsec-tunnel.sh
-```
-
 ### Вариант немного сложнее.
 Скрипт `/var/scripts/check-ipsec/check-ipsec-tunnel-advanced.sh` более подробно проверяет доступность ip-адреса удаленной стороны в туннеле (адреса туннельного интерфейса на стороне Mikrotik) и состояние самого туннеля IPSec. В случае обнаружения проблем с доступностью удаленной стороны служба ipsec, так же, принудительно перезапускается.
 Скрипт логирует свои действия в файле `/var/log/ipsec-monitor-advanced.log`.
@@ -440,3 +433,20 @@ rm -f "$STATUS_FILE"
 ```
 
 </details>
+
+### Настройка CRON.
+
+Добавляем запуск скрипта(-ов) в cron `sudo crontab -e`, и очистку логов.
+
+```
+#Проверка IPsec
+# Проверка IPsec туннеля каждую минуту
+*    * * * * /var/scripts/check-ipsec/check-ipsec-tunnel.sh
+# Расширенная проверка каждые 15 минут
+*/15 * * * * /var/scripts/check-ipsec/check-ipsec-tunnel-advanced.sh
+
+# Очистка старых логов каждый день
+0    2 * * * find /var/log/ipsec-monitor*.log -mtime +7 -delete
+
+```
+
